@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Empleados</title>
+</head>
+<body>
+
+<h1>Lista de Empleados</h1>
+
+<p>En la siguiente página se muestra la implementación de un CRUD para actualizar, crear, editar o eliminar a los empleados.</p>
+
+<a href="/crear">Agregar un nuevo empleado</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Puesto</th>
+        <th>Salario</th>
+        <th>Fecha de ingreso</th>
+        <th>Opciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="empleado : ${listaDeEmpleados}">
+        <td th:text="${empleado.id()}">1</td>
+        <td th:text="${empleado.nombre()}">Nombre</td>
+        <td th:text="${empleado.puesto()}">Puesto</td>
+        <td th:text="${empleado.salario()}">$0.00</td>
+        <td th:text="${empleado.fechaIngreso()}">Fecha</td>
+        <td>
+            <a th:href="@{/edit/{id}(id=${empleado.id()})}">Editar</a> | <a th:href="@{/eliminar/{id}(id=${empleado.id()})}">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
